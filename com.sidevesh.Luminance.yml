@@ -1,6 +1,6 @@
 app-id: com.sidevesh.Luminance
 runtime: org.gnome.Platform
-runtime-version: '49'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: com.sidevesh.Luminance
 finish-args:
@@ -13,6 +13,7 @@ finish-args:
 cleanup:
  - /include
  - /lib/cmake
+ - /lib/pkgconfig
  - /share/man
  - '*.la'
  - '*.a'
@@ -31,6 +32,9 @@ modules:
     buildsystem: autotools
     config-opts:
       - --disable-udev
+    build-options:
+      cflags: -Wno-error=unused-but-set-variable
+
     sources:
       - type: git
         url: https://github.com/rockowitz/ddcutil.git
@@ -40,10 +44,10 @@ modules:
   - name: luminance
     buildsystem: meson
     config-opts:
-      - --buildtype=release
+      - -Dbuildtype=release
       - -Dinstall_udev_rules=false
     sources:
       - type: git
         url: https://github.com/sidevesh/Luminance.git
         tag: 1.5.0
-        commit: 282cb431caaa20bfdcf5dd9c0f53380a3a621345
+        commit: 650efaef79f63455d95b3379da3d9a76c0ef72ab
